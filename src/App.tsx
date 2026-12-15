@@ -15,11 +15,11 @@ const ENABLE_OWNER_CUSTOMIZER = false;
 // ============================================================================
 // AGGIORNA QUI OGNI GIORNO (si aggiorna tutto il sito in automatico!)
 // ============================================================================
-const VIP_COUNT = 139;             // Abbonamenti VIP attuali
-const DISCORD_MEMBERS = '2,500+'; // Utenti su Discord
+const VIP_COUNT = 152;             // Abbonamenti VIP attuali
+const DISCORD_MEMBERS = '3,000+'; // Utenti su Discord
 const VAULT_TOTAL = '1,600+';     // Contenuti totali nel Vault
-const QUICK_VIDEOS = '204+';      // Video corti (Quick Videos)
-const LONG_VIDEOS = '56+';        // Video lunghi (Full Long Videos)
+const QUICK_VIDEOS = '210+';      // Video corti (Quick Videos)
+const LONG_VIDEOS = '57+';        // Video lunghi (Full Long Videos)
 const REELS_COUNT = '1300+';       // CaptionVibes Reels
 
 type HubTab = 'discord' | 'vip' | 'reddit' | 'promo' | 'vault';
