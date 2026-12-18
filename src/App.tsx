@@ -55,6 +55,8 @@ interface SiteConfig {
   discordUrl: string;
   redditUrl: string;
   redditLabel: string;
+  xUrl: string;
+  xLabel: string;
   promoCheckoutUrl: string;
 
   // Discord Tab
@@ -166,6 +168,8 @@ const DEFAULT_CONFIG: SiteConfig = {
   discordUrl: 'https://discord.gg/captionvibes',
   redditUrl: 'https://reddit.com/r/CaptionVibesHub',
   redditLabel: 'r/CaptionVibesHub',
+  xUrl: 'https://x.com/captionvibesx',
+  xLabel: '@captionvibesx',
   promoCheckoutUrl: 'https://upgrade.chat/captionvibes/p/captionvibespromo',
 
   discordTabBadge: 'Free Discord Community',
@@ -756,8 +760,8 @@ const DEFAULT_FAQS: FaqItem[] = ${JSON.stringify(faqs, null, 2)};`;
             </div>
           </a>
 
-          <div className="flex items-center gap-4 shrink-0">
-            <nav className="hidden sm:flex items-center gap-5 text-xs font-medium text-[#B8A8C0]">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <nav className="hidden sm:flex items-center gap-5 text-xs font-medium text-[#B8A8C0] mr-1">
               <button type="button" onClick={() => openTabAndScroll('vault')} className="hover:text-white transition cursor-pointer">
                 Vault
               </button>
@@ -771,6 +775,19 @@ const DEFAULT_FAQS: FaqItem[] = ${JSON.stringify(faqs, null, 2)};`;
                 FAQ
               </button>
             </nav>
+
+            <a
+              href={config.xUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Follow CaptionVibes on X"
+              className="px-2.5 sm:px-3 py-2 rounded-lg text-xs font-semibold text-white bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 hover:border-white/30 transition whitespace-nowrap flex items-center gap-1.5"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current shrink-0">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span className="hidden md:inline">{config.xLabel}</span>
+            </a>
 
             <a
               href={config.discordUrl}
@@ -1467,6 +1484,9 @@ const DEFAULT_FAQS: FaqItem[] = ${JSON.stringify(faqs, null, 2)};`;
             <a href={config.redditUrl} target="_blank" rel="noreferrer" className="hover:text-white transition">
               {config.redditLabel}
             </a>
+            <a href={config.xUrl} target="_blank" rel="noreferrer" className="hover:text-white transition">
+              X ({config.xLabel})
+            </a>
           </div>
         </div>
       </footer>
@@ -1852,6 +1872,22 @@ const DEFAULT_FAQS: FaqItem[] = ${JSON.stringify(faqs, null, 2)};`;
                         placeholder="URL Reddit"
                         className="w-full bg-black/50 border border-white/15 rounded-lg px-2.5 py-1.5 text-white"
                       />
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={config.xUrl}
+                          onChange={(e) => setConfig({ ...config, xUrl: e.target.value })}
+                          placeholder="URL X (Twitter)"
+                          className="bg-black/50 border border-white/15 rounded-lg px-2 py-1.5 text-white"
+                        />
+                        <input
+                          type="text"
+                          value={config.xLabel}
+                          onChange={(e) => setConfig({ ...config, xLabel: e.target.value })}
+                          placeholder="Handle X"
+                          className="bg-black/50 border border-white/15 rounded-lg px-2 py-1.5 text-white"
+                        />
+                      </div>
                       <input
                         type="text"
                         value={config.promoCheckoutUrl}
